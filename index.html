@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tableau de bord open source pour les opérations Omra">
+  <title>Omra Operations Toolkit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">OPEN-SOURCE · PRIVACY-FIRST</p>
+      <h1 data-i18n="title">Gestion des opérations Omra</h1>
+      <p class="subtitle" data-i18n="subtitle">Un tableau simple pour les petites agences de voyages</p>
+    </div>
+    <div class="actions">
+      <button id="languageBtn" class="secondary">العربية</button>
+      <button id="exportBtn" class="secondary" data-i18n="export">Exporter CSV</button>
+      <button id="addBtn" class="primary" data-i18n="add">Ajouter un pèlerin</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="notice" role="note">
+      <strong data-i18n="demo">Mode local :</strong>
+      <span data-i18n="privacy">les données restent dans ce navigateur. N'ajoutez pas de données de passeport.</span>
+    </section>
+
+    <section class="cards" aria-label="Indicateurs">
+      <article class="card"><span data-i18n="pilgrims">Pèlerins</span><strong id="totalPilgrims">0</strong></article>
+      <article class="card"><span data-i18n="sales">Ventes</span><strong id="totalSales">0 TND</strong></article>
+      <article class="card"><span data-i18n="collected">Encaissé</span><strong id="totalPaid">0 TND</strong></article>
+      <article class="card warning"><span data-i18n="balance">Reste à payer</span><strong id="totalBalance">0 TND</strong></article>
+      <article class="card danger"><span data-i18n="openClaims">Réclamations ouvertes</span><strong id="openClaims">0</strong></article>
+    </section>
+
+    <section class="workspace">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="registry">Registre opérationnel</h2>
+          <p id="recordCount" class="muted"></p>
+        </div>
+        <input id="searchInput" type="search" data-i18n-placeholder="search" placeholder="Rechercher un nom, une promotion…">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="name">Nom</th>
+              <th data-i18n="package">Promotion</th>
+              <th data-i18n="departure">Départ</th>
+              <th data-i18n="room">Chambre</th>
+              <th data-i18n="price">Prix</th>
+              <th data-i18n="paid">Payé</th>
+              <th data-i18n="remaining">Reste</th>
+              <th data-i18n="claim">Réclamation</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+        <div id="emptyState" class="empty" hidden>
+          <strong data-i18n="emptyTitle">Aucun dossier trouvé</strong>
+          <span data-i18n="emptyText">Ajoutez un dossier ou modifiez votre recherche.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="recordDialog">
+    <form id="recordForm" method="dialog">
+      <div class="dialog-head">
+        <div><p class="eyebrow">OMRA OPS</p><h2 data-i18n="formTitle">Dossier pèlerin</h2></div>
+        <button type="button" id="closeBtn" class="icon" aria-label="Fermer">×</button>
+      </div>
+      <input type="hidden" id="recordId">
+      <div class="form-grid">
+        <label><span data-i18n="name">Nom</span><input id="name" required maxlength="80"></label>
+        <label><span data-i18n="package">Promotion</span><input id="package" required maxlength="80" placeholder="Ex. Chabane"></label>
+        <label><span data-i18n="departure">Départ</span><input id="departure" type="date" required></label>
+        <label><span data-i18n="room">Chambre</span><select id="room"><option>Quad</option><option>Triple</option><option>Double</option><option>Single</option></select></label>
+        <label><span data-i18n="price">Prix</span><input id="price" type="number" min="0" step="0.001" required></label>
+        <label><span data-i18n="paid">Payé</span><input id="paid" type="number" min="0" step="0.001" required></label>
+        <label class="wide"><span data-i18n="claim">Réclamation</span><textarea id="claim" rows="2" maxlength="250" placeholder="Optionnel"></textarea></label>
+        <label><span data-i18n="claimStatus">Statut réclamation</span><select id="claimStatus"><option value="none">Aucune</option><option value="open">Ouverte</option><option value="progress">En cours</option><option value="closed">Clôturée</option></select></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cancelBtn" class="secondary" data-i18n="cancel">Annuler</button>
+        <button class="primary" value="default" data-i18n="save">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <span>Omra Operations Toolkit · MIT License</span>
+    <span data-i18n="footer">Projet communautaire — aucune donnée n'est envoyée à un serveur.</span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
+
